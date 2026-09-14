@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 89f1b4aaed125eb1230a33ee525645399daac118 -->
+<!-- source-sha: de79be74db45fa54f966795fc834af96b2a80e9e -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,13 +7,13 @@
 [![Latest Release](https://img.shields.io/github/v/release/D0n9X1n/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/D0n9X1n/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/D0n9X1n/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/D0n9X1n/nvim-config?style=flat-square&label=license)](https://github.com/D0n9X1n/nvim-config/blob/89f1b4aaed125eb1230a33ee525645399daac118/LICENSE)
+[![License](https://img.shields.io/github/license/D0n9X1n/nvim-config?style=flat-square&label=license)](https://github.com/D0n9X1n/nvim-config/blob/de79be74db45fa54f966795fc834af96b2a80e9e/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/D0n9X1n/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/D0n9X1n/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/D0n9X1n/m-vim.vimrc) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/D0n9X1n/nvim-config/blob/89f1b4aaed125eb1230a33ee525645399daac118/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/D0n9X1n/nvim-config/blob/de79be74db45fa54f966795fc834af96b2a80e9e/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -329,7 +329,7 @@ The pipeline must pass on Windows before native support is considered verified. 
 
 The Wiki home page is generated from this README; edit documentation here rather than maintaining a second copy. Pull requests validate the rendered page and local links without publishing credentials. The publisher preserves unrelated Wiki pages, refuses unmarked existing Home content, detects the remote default branch, and never force-pushes.
 
-Wiki publication starts **disabled**. First create the Wiki's initial page through GitHub, review its contents, and explicitly adopt the generated Home marker. Then enable the repository variable `WIKI_PUBLISH_ENABLED=true` and run the main-branch manual publishing workflow. Verify a publish and an unchanged rerun before considering automatic publication. A missing Wiki or disabled publisher is not a successful live-publishing test.
+Wiki publication runs automatically after pushes to `main` when `WIKI_PUBLISH_ENABLED=true`; manual dispatch from `main` is also supported. PRs only validate and never publish. The initial live publish and unchanged rerun have been verified. Unset or disable the variable to pause publishing. For a new repository, first initialize the Wiki and explicitly adopt `<!-- nvim-config:managed-home -->` before enabling the workflow; unmarked handwritten Home content is never overwritten.
 
 Releases follow a reviewed flow:
 
