@@ -1,1 +1,1 @@
-Welcome to the nvim-config wiki!
+<!-- nvim-config:managed-home -->
