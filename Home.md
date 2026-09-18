@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 8997465e84f0d47926b9fae150125260dc10d8dc -->
+<!-- source-sha: dfa99fd1f162783afea953788071e1f07bbd2c16 -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,13 +7,13 @@
 [![Latest Release](https://img.shields.io/github/v/release/D0n9X1n/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/D0n9X1n/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/D0n9X1n/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/D0n9X1n/nvim-config?style=flat-square&label=license)](https://github.com/D0n9X1n/nvim-config/blob/8997465e84f0d47926b9fae150125260dc10d8dc/LICENSE)
+[![License](https://img.shields.io/github/license/D0n9X1n/nvim-config?style=flat-square&label=license)](https://github.com/D0n9X1n/nvim-config/blob/dfa99fd1f162783afea953788071e1f07bbd2c16/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/D0n9X1n/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/D0n9X1n/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/D0n9X1n/m-vim.vimrc) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/D0n9X1n/nvim-config/blob/8997465e84f0d47926b9fae150125260dc10d8dc/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/D0n9X1n/nvim-config/blob/dfa99fd1f162783afea953788071e1f07bbd2c16/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -179,7 +179,7 @@ Ag results use an unlisted quickfix utility window, not an editor tab. The buffe
 
 Bufferline follows the latest `main` branch of `MOSconfig/bufferline.nvim` (updated with `:Lazy update`), with up to three wrapped rows above the editor area only. Neo-tree stays full-height on the left and remains available with `,n`; no repeated Explorer placeholder is needed.
 
-A full-width system strip above the tabs adds breathing room: a red sloped hostname, muted CPU usage/free RAM/network-interface readings, and a blue sloped clock. `lua/config/topbar.lua` samples local libuv counters every five seconds without shell commands or downloads. `FREE` means free memory, not memory pressure; `NET` names an available non-loopback interface, not verified Internet access or transfer speed. CPU shows `--` until the second sample. Narrow screens drop details; short screens hide the strip. Its unlisted scratch split and blank separator reserve two rows, return focus to the previous window, and leave the bottom statusline and rmux unchanged.
+A full-width strip above the tabs shows a red sloped hostname on the left and a blue sloped Nerd Font save icon (``) with the unsaved-buffer count on the right; the middle remains blank. `lua/config/topbar.lua` counts each loaded, listed modified buffer once, including unnamed edits and buffers shown in multiple splits or tabs; unlisted utility buffers are excluded. Buffer events update the count without timers, shell commands, or downloads. The right-hand icon and count remain visible as blue ` 0` when everything is saved, and turn orange whenever the count is greater than zero. Clock, CPU, memory, and network readings are removed. Narrow screens truncate or omit the hostname before hiding a counter that cannot fit; short screens hide the strip. Its unlisted scratch split and blank separator reserve two rows, return focus to the previous window, and leave the bottom statusline and rmux unchanged. The hostname retains `SystemBarHost`/`SystemBarHostEdge`; the counter uses `SystemBarUnsaved`/`SystemBarUnsavedEdge` when clean and `SystemBarUnsavedWarning`/`SystemBarUnsavedWarningEdge` when modified, in place of the former clock highlight groups.
 
 Opening a named file removes unused, empty, unmodified `[No Name]` buffers. Unnamed buffers containing text, unsaved changes, or displayed in another window are preserved.
 
