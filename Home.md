@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 7bee1f0164ac2d73350f0709fcce219bbefe5d73 -->
+<!-- source-sha: 8fea554bc7e24c4feb114a46d71c0b9a2f3924a6 -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,13 +7,13 @@
 [![Latest Release](https://img.shields.io/github/v/release/D0n9X1n/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/D0n9X1n/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/D0n9X1n/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/D0n9X1n/nvim-config?style=flat-square&label=license)](https://github.com/D0n9X1n/nvim-config/blob/7bee1f0164ac2d73350f0709fcce219bbefe5d73/LICENSE)
+[![License](https://img.shields.io/github/license/D0n9X1n/nvim-config?style=flat-square&label=license)](https://github.com/D0n9X1n/nvim-config/blob/8fea554bc7e24c4feb114a46d71c0b9a2f3924a6/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/D0n9X1n/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/D0n9X1n/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/D0n9X1n/m-vim.vimrc) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/D0n9X1n/nvim-config/blob/7bee1f0164ac2d73350f0709fcce219bbefe5d73/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/D0n9X1n/nvim-config/blob/8fea554bc7e24c4feb114a46d71c0b9a2f3924a6/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -171,11 +171,17 @@ Ag results use an unlisted quickfix utility window, not an editor tab. The buffe
 |-----|--------|
 | `[b` / `]b` | Previous / next buffer |
 | `,q` | Close buffer; force-stop terminal jobs; refuse unsaved files; leave an empty buffer after the last file |
-| `<C-h/j/k/l>` | Navigate splits |
+| `<C-h/j/k/l>` / `<C-w>h/j/k/l` | Navigate splits |
+| `<C-w>H` / `<C-w>L` | Move the vertical divider left/right by one column |
+| `<C-w>J` / `<C-w>K` | Move the horizontal divider down/up by one row |
+| `<C-w><` / `<C-w>>` | Move the current editor window left/right |
+| `<C-w>-` / `<C-w>=` | Move the current editor window up/down |
 | `<C-t>` | New tab |
 | `,tt` | Return to the previous tab |
 | `,t` | Open a new Terminal buffer in a split below the current editor; keep the file visible |
 | `<C-[>` / `<C-]>` | Leave terminal-input mode with either key; keep the job running |
+
+Window controls use **Ctrl+w**, not the comma leader, in Normal mode. Uppercase `H/J/K/L` follow dot-configs' directional divider movement but use one-cell steps: `K` expands a bottom terminal upward, while `J` shrinks it. The right/bottom divider is used when available, otherwise the left/top divider. Symbol keys move the current editor or terminal window beside an editor neighbor (or another editor when no neighbor exists in that direction), keeping its buffer, focus, and unsaved edits; Neo-tree and Bufferline are not movement targets. Floating/header windows and layouts without an eligible divider or editor are left unchanged. These bindings replace the native uppercase move-window commands and `<`, `>`, `-`, `=` resize/equalize commands; lowercase navigation and plain `H`/`L` text navigation stay unchanged. From terminal-input mode, press `Ctrl+]` first. Press `Ctrl+w` for each adjustment; no repeat-mode captures normal typing. Update Bufferline with `:Lazy update bufferline.nvim` when upgrading: terminal movement requires the header-region fix included in the fork's `v4.10.3` release and later `main` commits.
 
 Bufferline follows the latest `main` branch of `MOSconfig/bufferline.nvim` (updated with `:Lazy update`), with up to three wrapped rows above the editor area only. Neo-tree stays full-height on the left and remains available with `,n`; no repeated Explorer placeholder is needed. Starting with one directory argument (`nvim .`) leaves Neo-tree visible but focuses the editor, so a clean startup exits with one `:q`. Later explicit tree navigation keeps its focus.
 
