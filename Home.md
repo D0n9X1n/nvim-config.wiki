@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 269fbdf3c98c55e2d4a5833c89eef127689e00ba -->
+<!-- source-sha: 3e655cffdfa7d46313b4dae0481b62480e15d5f0 -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,13 +7,13 @@
 [![Latest Release](https://img.shields.io/github/v/release/MOSconfig/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/MOSconfig/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/MOSconfig/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/269fbdf3c98c55e2d4a5833c89eef127689e00ba/LICENSE)
+[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/3e655cffdfa7d46313b4dae0481b62480e15d5f0/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MOSconfig/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/MOSconfig/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/MOSconfig/vim-config) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/269fbdf3c98c55e2d4a5833c89eef127689e00ba/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/3e655cffdfa7d46313b4dae0481b62480e15d5f0/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
