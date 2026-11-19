@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 3e655cffdfa7d46313b4dae0481b62480e15d5f0 -->
+<!-- source-sha: 492b64bdb59f20c8e3546cef9672fd83c825ebce -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,13 +7,13 @@
 [![Latest Release](https://img.shields.io/github/v/release/MOSconfig/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/MOSconfig/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/MOSconfig/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/3e655cffdfa7d46313b4dae0481b62480e15d5f0/LICENSE)
+[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/492b64bdb59f20c8e3546cef9672fd83c825ebce/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MOSconfig/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/MOSconfig/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/MOSconfig/vim-config) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/3e655cffdfa7d46313b4dae0481b62480e15d5f0/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/492b64bdb59f20c8e3546cef9672fd83c825ebce/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -196,7 +196,7 @@ Adjust `tab_size` (currently `16`) in `lua/config/plugins/bufferlines.lua` to ch
 - Enter the header with `<C-k>` (or `<C-w>k`) from the editing window below it. The normal-mode cursor is hidden there; the tab highlight indicates selection. Leaving restores your editor cursor.
 - Use `h`/`l` to move between buffer entries and `j`/`k` to move between rows, including overflow. These keys choose a candidate without switching your file.
 - Press Enter to open the candidate in the editing window, or Escape to return without selecting. `:q` while in the header closes the header and returns to the editor.
-- The active file has a full blue tab background; the keyboard candidate uses a distinct full-tab search highlight. Tabs use Bufferlines’ `slope` style by default. One bottom statusline follows the editing file even while the header is focused; the scratch header has no separate `[No Name]` banner. Close buttons are hidden, but modified-file indicators remain.
+- The active file has a full Apollo-yellow tab background (dark text on the theme accent); the keyboard candidate uses a distinct full-tab search highlight. Tabs use Bufferlines’ `slope` style by default. One bottom statusline follows the editing file even while the header is focused; the scratch header has no separate `[No Name]` banner. Close buttons are hidden, but modified-file indicators remain.
 - Press `x` in the header to close the highlighted candidate. Open files use the same smart-close action as `,q`, preserving splits across tabpages; hidden files are removed without switching the editor. Terminal buffers are force-closed, terminating their shell/job and potentially interrupting running work. Unsaved files and buffers in locked windows are still refused. Selection moves to a surviving neighbor after closure and stays in the header.
 - Scroll over the header or click the Nerd Font chevrons to browse overflow; click a buffer to open it directly. Terminal mouse reporting must be enabled; user mouse mappings can consume those events.
 
