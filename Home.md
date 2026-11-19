@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 492b64bdb59f20c8e3546cef9672fd83c825ebce -->
+<!-- source-sha: b78d2d20cd8794adb97a163bce8666fb8fe903dd -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,13 +7,15 @@
 [![Latest Release](https://img.shields.io/github/v/release/MOSconfig/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/MOSconfig/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/MOSconfig/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/492b64bdb59f20c8e3546cef9672fd83c825ebce/LICENSE)
+[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/b78d2d20cd8794adb97a163bce8666fb8fe903dd/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MOSconfig/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/MOSconfig/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/MOSconfig/vim-config) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/492b64bdb59f20c8e3546cef9672fd83c825ebce/CLAUDE.md) for repository operations and architecture.
+![nvim-config in the Apollo theme: Neo-tree, Bufferlines tabs, split editors, and lualine](https://raw.githubusercontent.com/MOSconfig/nvim-config/b78d2d20cd8794adb97a163bce8666fb8fe903dd/docs/images/hero.png)
+
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/b78d2d20cd8794adb97a163bce8666fb8fe903dd/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -24,6 +26,18 @@ Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 - **Neo-tree** — file explorer sidebar
 - **UltiSnips** — bundled snippets for Python, JS, C/C++, Go, PHP
 - **Private overrides** — `private.lua` for personal plugins, never touched by updates
+
+## Screenshots
+
+**Find files with Telescope** (`,p`): fuzzy search with a live preview.
+
+![Telescope find files with a preview of lua/plugins/init.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/b78d2d20cd8794adb97a163bce8666fb8fe903dd/docs/images/telescope.png)
+
+**Terminal split** (`,t`): a shell below the file you are editing, with the file still visible.
+
+![A terminal split under theme.lua, next to lsp.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/b78d2d20cd8794adb97a163bce8666fb8fe903dd/docs/images/terminal.png)
+
+Screenshots are from this configuration's public files in the default Apollo theme.
 
 ## Requirements
 
