@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 748a9aee4b2eca8b3796fa79fd15d75047912841 -->
+<!-- source-sha: bb6f56d93c463a88ba7966983e491bdbcac8241a -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,15 +7,15 @@
 [![Latest Release](https://img.shields.io/github/v/release/MOSconfig/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/MOSconfig/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/MOSconfig/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/748a9aee4b2eca8b3796fa79fd15d75047912841/LICENSE)
+[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/bb6f56d93c463a88ba7966983e491bdbcac8241a/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MOSconfig/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/MOSconfig/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/MOSconfig/vim-config) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-![nvim-config in the Apollo theme: Neo-tree, Bufferlines tabs with unsaved, split, and diagnostic states, split editors, and lualine](https://raw.githubusercontent.com/MOSconfig/nvim-config/748a9aee4b2eca8b3796fa79fd15d75047912841/docs/images/hero.png)
+![nvim-config in the Apollo theme: Neo-tree, Bufferlines tabs with unsaved, split, and diagnostic states, split editors, and lualine](https://raw.githubusercontent.com/MOSconfig/nvim-config/bb6f56d93c463a88ba7966983e491bdbcac8241a/docs/images/hero.png)
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/748a9aee4b2eca8b3796fa79fd15d75047912841/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/bb6f56d93c463a88ba7966983e491bdbcac8241a/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -31,11 +31,11 @@ Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
 **Find files with Telescope** (`,p`): fuzzy search with a live preview.
 
-![Telescope find files with a preview of lua/plugins/init.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/748a9aee4b2eca8b3796fa79fd15d75047912841/docs/images/telescope.png)
+![Telescope find files with a preview of lua/plugins/init.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/bb6f56d93c463a88ba7966983e491bdbcac8241a/docs/images/telescope.png)
 
 **Terminal split** (`,t`): a shell below the file you are editing, with the file still visible.
 
-![A terminal split under theme.lua, next to lsp.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/748a9aee4b2eca8b3796fa79fd15d75047912841/docs/images/terminal.png)
+![A terminal split under theme.lua, next to lsp.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/bb6f56d93c463a88ba7966983e491bdbcac8241a/docs/images/terminal.png)
 
 Screenshots are from this configuration's public files in the default Apollo theme.
 
@@ -72,6 +72,8 @@ The installer will:
 After linking, the installer runs `Lazy! install` and removes plugin clones the spec no longer declares, such as an old theme. A clone with local work (edits, untracked files other than generated `doc/tags`, a stash, or unpushed commits) is kept and listed. Plugins from `lua/config/private.lua` are declared, so they stay.
 
 Use `./install.sh --no-deps` to skip Homebrew installations and the plugin install and cleanup. The installer honors `XDG_CONFIG_HOME`, replaces managed files only after backing up the existing configuration, and preserves both personal extension files.
+
+The installer links each `lua/config/*.lua` file on its own. After a `git pull` adds or removes one, Neovim fixes the links at startup and says so once: it links new files and removes links it made to files that are gone. It never touches `private.lua`, `private_config.lua`, your own links, or real files. If a link can't be fixed, Neovim loads that file from the checkout and warns you to run `./install.sh --no-deps`. The repair needs a readable checkout `lua/config` folder; if Neovim can't list it, nothing is repaired.
 
 On first launch, lazy.nvim auto-installs plugins. Treesitter loads eagerly using its current API; language parsers are installed explicitly, not downloaded when opening files:
 
@@ -211,7 +213,7 @@ Adjust `tab_size` (currently `16`) in `lua/config/plugins/bufferlines.lua` to ch
 - Use `h`/`l` to move between buffer entries and `j`/`k` to move between rows, including overflow. These keys choose a candidate without switching your file.
 - Press Enter to open the candidate in the editing window, or Escape to return without selecting. `:q` while in the header closes the header and returns to the editor.
 - The active file has a full Apollo-yellow tab background (dark text on the theme accent); the keyboard candidate uses a distinct full-tab search highlight. Tabs use Bufferlines’ `slope` style by default. One bottom statusline follows the editing file even while the header is focused; the scratch header has no separate `[No Name]` banner. Close buttons are hidden, but modified-file indicators remain.
-- Tab colors show buffer state. Hidden buffers sit on a raised gray (`#3c3836`). Buffers shown in another split get a blue tint (`#35413e`) and a blue underline. An unsaved buffer has a green name and `●`. LSP errors and warnings show as a colored chip with the count, such as ` E3 ` (red) or ` W2 ` (orange); errors win, and info and hints show nothing. The chip makes that tab about 5 cells wider. The active tab stays one yellow block; there, the `●` and the chip text show the state. The green name needs bufferlines.nvim `v1.2.0` or later `main` (`:Lazy update bufferlines.nvim`). The diagnostic colors live in `lua/config/diagnostic_colors.lua`.
+- Tab colors show buffer state. Hidden buffers sit on a dark gray (`#282727`), just lighter than the editor background. Buffers shown in another split get a blue tint (`#35413e`) and a blue underline. An unsaved buffer has a green name and `●`. LSP errors and warnings show as a colored chip with the count, such as ` E3 ` (red) or ` W2 ` (orange); errors win, and info and hints show nothing. The chip makes that tab about 5 cells wider. The active tab stays one yellow block; there, the `●` and the chip text show the state. The green name needs bufferlines.nvim `v1.2.0` or later `main` (`:Lazy update bufferlines.nvim`). The diagnostic colors live in `lua/config/diagnostic_colors.lua`.
 - Press `x` in the header to close the highlighted candidate. Open files use the same smart-close action as `,q`, preserving splits across tabpages; hidden files are removed without switching the editor. Terminal buffers are force-closed, terminating their shell/job and potentially interrupting running work. Unsaved files and buffers in locked windows are still refused. Selection moves to a surviving neighbor after closure and stays in the header.
 - Scroll over the header or click the Nerd Font chevrons to browse overflow; click a buffer to open it directly. Terminal mouse reporting must be enabled; user mouse mappings can consume those events.
 
