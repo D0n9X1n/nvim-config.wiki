@@ -1,5 +1,5 @@
 <!-- nvim-config:managed-home -->
-<!-- source-sha: 6806c6951138a1a3ed10f5b31deb8ebee45179a5 -->
+<!-- source-sha: 020c8ade8b086eb0318da53ebdd1e4c258280787 -->
 <!-- Generated from README.md by scripts/wiki.py. Edit the README, not this page. -->
 
 # Neovim Configuration
@@ -7,15 +7,15 @@
 [![Latest Release](https://img.shields.io/github/v/release/MOSconfig/nvim-config?style=flat-square&logo=github&label=release)](https://github.com/MOSconfig/nvim-config/releases/latest)
 [![Neovim](https://img.shields.io/badge/Neovim-%E2%89%A50.12-57A143?style=flat-square&logo=neovim&logoColor=white)](https://neovim.io/)
 [![Lua](https://img.shields.io/badge/config-Lua-2C2D72?style=flat-square&logo=lua&logoColor=white)](https://github.com/MOSconfig/nvim-config/tree/main/lua)
-[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/6806c6951138a1a3ed10f5b31deb8ebee45179a5/LICENSE)
+[![License](https://img.shields.io/github/license/MOSconfig/nvim-config?style=flat-square&label=license)](https://github.com/MOSconfig/nvim-config/blob/020c8ade8b086eb0318da53ebdd1e4c258280787/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/MOSconfig/nvim-config?style=flat-square&logo=git&logoColor=white)](https://github.com/MOSconfig/nvim-config/commits/main)
 
 A modern Neovim configuration ported from the original [m-vim](https://github.com/MOSconfig/vim-config) setup.
 Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
-![nvim-config in the Apollo theme: Neo-tree, Bufferlines tabs with unsaved, split, and diagnostic states, split editors, and lualine](https://raw.githubusercontent.com/MOSconfig/nvim-config/6806c6951138a1a3ed10f5b31deb8ebee45179a5/docs/images/hero.png)
+![nvim-config in the Apollo theme: Neo-tree, Bufferlines tabs with unsaved, split, and diagnostic states, split editors, and lualine](https://raw.githubusercontent.com/MOSconfig/nvim-config/020c8ade8b086eb0318da53ebdd1e4c258280787/docs/images/hero.png)
 
-> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/6806c6951138a1a3ed10f5b31deb8ebee45179a5/CLAUDE.md) for repository operations and architecture.
+> **For Claude Code**: See [`CLAUDE.md`](https://github.com/MOSconfig/nvim-config/blob/020c8ade8b086eb0318da53ebdd1e4c258280787/CLAUDE.md) for repository operations and architecture.
 
 ## Highlights
 
@@ -31,11 +31,11 @@ Written in Lua, managed by [lazy.nvim](https://github.com/folke/lazy.nvim).
 
 **Find files with Telescope** (`,p`): fuzzy search with a live preview.
 
-![Telescope find files with a preview of lua/plugins/init.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/6806c6951138a1a3ed10f5b31deb8ebee45179a5/docs/images/telescope.png)
+![Telescope find files with a preview of lua/plugins/init.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/020c8ade8b086eb0318da53ebdd1e4c258280787/docs/images/telescope.png)
 
 **Terminal split** (`,t`): a shell below the file you are editing, with the file still visible.
 
-![A terminal split under theme.lua, next to lsp.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/6806c6951138a1a3ed10f5b31deb8ebee45179a5/docs/images/terminal.png)
+![A terminal split under theme.lua, next to lsp.lua](https://raw.githubusercontent.com/MOSconfig/nvim-config/020c8ade8b086eb0318da53ebdd1e4c258280787/docs/images/terminal.png)
 
 Screenshots are from this configuration's public files in the default Apollo theme.
 
@@ -326,7 +326,7 @@ Requires Python 3 (including Neovim's Python provider), Neovim 0.12+, and the pl
 
 ### macOS and Linux pipeline
 
-`.github/workflows/ci.yml` runs the full smoke matrix on Ubuntu 24.04 x86-64, macOS ARM64, and macOS Intel. It downloads checksum-verified Neovim 0.12.5, installs test dependencies, and creates fresh public config/plugin state under the runner's temporary directory. Homebrew no longer builds macOS Intel bottles, so on macOS Intel CI installs ripgrep and fzf from their official release binaries, pinned and checksum-verified. Plugin setup checks both lazy.nvim task errors and explicit success markers before tests begin; missing dependencies never become skipped tests.
+`.github/workflows/ci.yml` runs the full smoke matrix on Ubuntu 24.04 x86-64 and macOS ARM64. macOS Intel is not supported or tested. It downloads checksum-verified Neovim 0.12.5, installs test dependencies, and creates fresh public config/plugin state under the runner's temporary directory. Plugin setup checks both lazy.nvim task errors and explicit success markers before tests begin; missing dependencies never become skipped tests.
 
 The normal bundled Lua parser is checked for real highlight captures and indentation; this pipeline does not download language parsers during smoke tests. Failure logs and resolved plugin revisions are retained for diagnosis. `Unix CI` is the aggregate required-check candidate and fails when any matrix or automation-contract job fails or is skipped. Windows remains a separate required workflow.
 
